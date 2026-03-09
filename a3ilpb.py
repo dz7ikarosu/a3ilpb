@@ -11,7 +11,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 TITLE = "Guardiao da Constituicao: Arena Constitucional"
-RANKING_FILE = Path(__file__).with_name("a3ilpb_ranking.json")
+import os
+RANKING_FILE = Path(os.environ.get("RANKING_PATH", str(Path(__file__).with_name("a3ilpb_ranking.json"))))
 LOCK = threading.Lock()
 QUESTIONS_PER_LEVEL = 3
 RANKING_LIMIT = 50
