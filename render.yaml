@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: a3ilpb-quiz
+    env: python
+    buildCommand: ""
+    startCommand: python a3ilpb.py --host 0.0.0.0 --port $PORT --no-browser
+    disk:
+      name: ranking-data
+      mountPath: /data
+      sizeGB: 1
