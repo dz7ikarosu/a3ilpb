@@ -1,4 +1,41 @@
 services:
+  envVars:
+      - key: RANKING_PATH
+        value: /data/a3ilpb_ranking.json
+```
+
+Faça o commit.
+
+---
+
+### Passo 6 — Crie uma conta no Render
+
+Acesse **render.com** e clique em **Get Started for Free**. Recomendo entrar com a conta do GitHub clicando em **Connect GitHub** — já vincula automaticamente.
+
+---
+
+### Passo 7 — Crie o serviço no Render
+
+1. No painel do Render, clique em **New → Web Service**
+2. Conecte o repositório `a3ilpb` que você criou
+3. Render vai detectar o `render.yaml` automaticamente
+4. Revise as configurações e clique em **Create Web Service**
+
+---
+
+### Passo 8 — Aguarde o deploy
+
+O Render vai instalar tudo e iniciar o servidor. Isso leva cerca de 2 a 5 minutos na primeira vez. Você acompanha o progresso nos logs ao vivo na tela.
+
+Quando aparecer **Live** em verde no painel, seu site está no ar.
+
+---
+
+### Passo 9 — Acesse o site
+
+O Render gera uma URL automática no formato:
+```
+https://a3ilpb-quiz.onrender.com
   - type: web
     name: a3ilpb-quiz
     env: python
@@ -8,3 +45,4 @@ services:
       name: ranking-data
       mountPath: /data
       sizeGB: 1
+  
